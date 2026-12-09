@@ -130,3 +130,15 @@ consulta el estado hasta tener la fecha exacta. Las llaves viven fuera del repo
 de páginas públicas; no se suben a archive.org los archivos de `snapshots/`,
 que son de sus titulares y se guardan solo como evidencia.
 
+
+## 2026-12-08: sitemap, robots.txt y canonical para buscadores
+
+El sitio no aparecía en buscadores. No había `noindex` ni `Disallow` (Cloudflare
+sirve un `robots.txt` administrado solo con comentarios de «content signals»),
+pero faltaban `sitemap.xml` y `<link rel="canonical">`. Se agregaron
+`web/publico/robots.txt` (permite todo y apunta al sitemap) y
+`web/publico/sitemap.xml` (solo la portada: la app es una sola página y sus
+vistas van con `#`, que los buscadores no tratan como páginas aparte), y el
+canonical en `web/index.html`, igual que `og:url`. El build los copia a
+`web/dist/`. El alta en Google Search Console y Bing Webmaster Tools la hace el
+mantenedor con su cuenta (propiedad de dominio `tocaltepetl.org`).
